@@ -1,0 +1,51 @@
+[package]
+name = "kegiatan-api"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Backend modul eKegiatan (fk-apps FK Unisba)"
+
+[lib]
+name = "kegiatan_api"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kegiatan-api"
+path = "src/main.rs"
+
+[dependencies]
+axum = { version = "0.8", features = ["multipart", "macros"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "time", "fs", "sync"] }
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "uuid", "chrono", "json", "migrate", "macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+chrono-tz = "0.10"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+jsonwebtoken = { version = "11", default-features = false, features = ["rust_crypto"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+tower = "0.5"
+tower-http = { version = "0.7", features = ["cors", "timeout", "limit"] }
+dotenvy = "0.15"
+infer = "0.19"
+ammonia = "4"
+sha2 = "0.10"
+rand = "0.8"
+base64 = "0.22"
+typst = "0.15"
+typst-pdf = "0.15"
+typst-layout = "0.15"
+typst-assets = { version = "0.15", features = ["fonts"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+ed25519-dalek = { version = "2", features = ["pkcs8", "rand_core"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true

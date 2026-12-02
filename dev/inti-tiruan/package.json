@@ -1,0 +1,9 @@
+{
+  "name": "inti-tiruan",
+  "private": true,
+  "type": "module",
+  "description": "Server login tiruan fk-apps untuk pengembangan lokal eKegiatan (JANGAN dipakai di produksi)",
+  "scripts": {
+    "start": "bun run server.ts"
+  }
+}

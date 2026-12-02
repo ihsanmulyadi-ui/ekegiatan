@@ -1,0 +1,16 @@
+# Rahasia & lingkungan lokal
+.env
+.env.local
+*.pem
+# Rust
+backend/target/
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+frontend/*.tsbuildinfo
+# Server tiruan
+dev/inti-tiruan/node_modules/
+# Lain-lain
+.DS_Store
