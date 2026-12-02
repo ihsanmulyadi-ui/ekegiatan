@@ -113,7 +113,13 @@ pub async fn keterlibatan(db: &PgPool, b: &Baris, uid: Uuid) -> Hasil<Keterlibat
 pub async fn muat_terlihat(db: &PgPool, id: Uuid, p: &Pengguna) -> Hasil<(Baris, Keterlibatan)> {
     let b = muat(db, id).await?;
     let k = keterlibatan(db, &b, p.id).await?;
-    if !k.boleh_lihat(p) {
+    // Draf bersifat pribadi: hanya pengaju & panitianya (bukan penyetuju atau pemantau).
+    let boleh = if b.status == DRAF {
+        k.pengaju || k.panitia
+    } else {
+        k.boleh_lihat(p)
+    };
+    if !boleh {
         return Err(ApiError::TidakDitemukan);
     }
     Ok((b, k))

@@ -1,7 +1,6 @@
 # PRD — eKegiatan (modul fk-apps)
 
-> Status: **DRAF v2** — keputusan pemilik proses (30 Nov 2026) sudah dimasukkan;
-> menunggu tinjauan PSITEK.
+> Status: **v3 — disetujui (2 Des 2026) dan diimplementasikan.**
 > Disusun dari aplikasi lama "Manajemen Kegiatan FK Unisba" (Laravel/Filament)
 > dan disesuaikan dengan spesifikasi modul fk-apps. Bagian bertanda **[ASUMSI]**
 > belum dikonfirmasi; daftar lengkapnya ada di §10.

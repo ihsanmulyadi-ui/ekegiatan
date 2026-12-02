@@ -1,6 +1,6 @@
 # Kontrak API — eKegiatan (`/kegiatan`)
 
-> Status: **DRAF v2** (keputusan 30 Nov 2026 sudah dimasukkan). Mengacu pada `docs/PRD.md`.
+> Status: **v3 — disetujui & diimplementasikan** (2 Des 2026). Mengacu pada `docs/PRD.md`.
 
 ## 0. Konvensi umum
 
@@ -58,9 +58,10 @@
 ## 2. Kegiatan
 
 ### 2.1 Daftar
-`GET /api/kegiatan?cakupan=saya|perlu_persetujuan|semua&status=&fase=&q=&dari=&sampai=&halaman=&per_halaman=`
+`GET /api/kegiatan?cakupan=terlibat|saya|perlu_persetujuan|semua&status=&fase=&q=&dari=&sampai=&halaman=&per_halaman=`
 - Izin: `kegiatan:buka`. Cakupan `semua` hanya untuk pemegang `kegiatan:pantau` (selain itu 403).
-- `saya` = sebagai pengaju/ketua/panitia; `perlu_persetujuan` = sedang menunggu keputusan saya.
+- `terlibat` (bawaan) = pengaju/panitia, atau penyetuju (selain draf); `saya` = sebagai pengaju/panitia; `perlu_persetujuan` = sedang menunggu keputusan saya.
+- Draf hanya terlihat oleh pengaju dan panitianya, bahkan untuk pemegang `kegiatan:pantau`.
 
 Item:
 ```json
@@ -116,7 +117,8 @@ Validasi saat simpan draf: kolom wajib `nama, tempat, mulai, selesai` diisi; `se
   "total_anggaran": 5750000,
   "laporan": { "capaian": "…", "evaluasi": "…", "penutup_laporan": "…" },
   "berkas": [ { "id": "uuid", "jenis": "lampiran_tor", "nama_asli": "…", "ukuran": 0, "mime": "application/pdf", "diunggah": "…", "pengunggah": { "id": "uuid", "nama": "…" } } ],
-  "aksi": ["ubah", "ajukan", "batalkan", "setujui", "revisi", "tolak", "isi_laporan", "unggah_sk", "hapus"]
+  "aksi": ["ubah", "ajukan", "unggah_lampiran_tor", "hapus", "batalkan", "setujui", "revisi", "tolak",
+           "isi_laporan", "ajukan_laporan", "unggah_lampiran_laporan", "unggah_sk"]
 }
 ```
 `aksi` = aksi yang **boleh** dilakukan pengguna saat ini. Frontend hanya menampilkan tombol yang tercantum, sedangkan backend tetap memeriksa ulang setiap aksi.

@@ -33,9 +33,12 @@ async fn health_dan_tanpa_token() {
 async fn token_palsu_dan_issuer_salah_ditolak() {
     let u = siap!();
     let t = u.token("dosen1").await;
-    let mut rusak = t.clone();
-    rusak.pop();
-    rusak.push('A');
+    // Rusak satu karakter di tengah tanda tangan (bukan karakter terakhir base64 yang
+    // hanya membawa sebagian bit).
+    let titik = t.rfind('.').unwrap() + 10;
+    let mut rusak: Vec<char> = t.chars().collect();
+    rusak[titik] = if rusak[titik] == 'A' { 'B' } else { 'A' };
+    let rusak: String = rusak.into_iter().collect();
     let (s, _) = u.kirim(Some(&rusak), "GET", "/api/auth/me", None).await;
     assert_eq!(s, StatusCode::UNAUTHORIZED);
     let lain = u.token_klaim(json!({

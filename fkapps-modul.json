@@ -1,0 +1,29 @@
+{
+  "kode": "kegiatan",
+  "nama": "eKegiatan",
+  "deskripsi": "Pengajuan TOR, persetujuan berjenjang, SK panitia, dan laporan kegiatan fakultas",
+  "ikon": "CalendarCheck",
+  "izin_buka": "kegiatan:buka",
+  "izin": [
+    { "name": "kegiatan:buka", "deskripsi": "Membuka modul dan melihat kegiatan yang melibatkan dirinya", "sensitif": false },
+    { "name": "kegiatan:ajukan", "deskripsi": "Membuat & mengajukan TOR, mengisi laporan, mengunggah SK dan lampiran", "sensitif": false },
+    { "name": "kegiatan:setujui", "deskripsi": "Dapat ditunjuk sebagai penyetuju TOR dan laporan", "sensitif": false },
+    { "name": "kegiatan:pantau", "deskripsi": "Melihat semua kegiatan termasuk RAB, rekap, dan beban kepanitiaan", "sensitif": true },
+    { "name": "kegiatan:kelola", "deskripsi": "Mengelola posisi panitia, jenjang penyetuju, dan batas beban", "sensitif": false }
+  ],
+  "peran": [
+    { "name": "pengelola_kegiatan", "deskripsi": "Pengelola modul eKegiatan (staf dekanat/TU)", "izin": ["kegiatan:buka", "kegiatan:pantau", "kegiatan:kelola"] }
+  ],
+  "pemetaan_peran_inti": {
+    "pelaksana": ["kegiatan:buka", "kegiatan:ajukan"],
+    "pimpinan": ["kegiatan:buka", "kegiatan:ajukan", "kegiatan:setujui", "kegiatan:pantau"],
+    "admin": ["kegiatan:buka", "kegiatan:ajukan", "kegiatan:setujui", "kegiatan:pantau", "kegiatan:kelola"],
+    "super_admin": ["kegiatan:buka", "kegiatan:ajukan", "kegiatan:setujui", "kegiatan:pantau", "kegiatan:kelola"]
+  },
+  "pengguna": ["pegawai"],
+  "env_backend": ["KEGIATAN_BERKAS_ROOT", "KEGIATAN_BERKAS_MAKS_MB", "KEGIATAN_MIGRASI_DATABASE_URL", "KEGIATAN_PENJADWAL"],
+  "view_inti": ["pengguna_publik", "izin_pengguna", "peran_pengguna", "jabatan_pengguna"],
+  "penjadwal": false,
+  "unggah_berkas": true,
+  "layanan_luar": []
+}
