@@ -55,3 +55,36 @@ jobs:
       - run: bun run lint
       - run: bun test src
       - run: bun run build
+
+  demo-docker:
+    # Membuktikan paket demo/ (Docker Desktop) bisa dibangun & menyala dengan data contoh.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: demo
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bangun & nyalakan demo
+        run: docker compose up -d --build
+      - name: Tunggu aplikasi siap
+        run: |
+          for i in $(seq 1 90); do
+            curl -fs -o /dev/null http://localhost:3000/kegiatan/api/health && exit 0
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+      - name: Periksa halaman masuk, data contoh, dan PDF
+        run: |
+          curl -fs http://localhost:3000/masuk | grep -q 'data-username="dosen1"'
+          TOKEN=$(docker compose exec -T inti bun -e 'const r = await fetch("http://127.0.0.1:8090/api/inti/dev/token?username=dekan"); console.log((await r.json()).token)')
+          curl -fs -H "Authorization: Bearer $TOKEN" "http://localhost:3000/kegiatan/api/kegiatan?cakupan=semua" > daftar.json
+          python3 -c "import json;d=json.load(open('daftar.json'));print('kegiatan contoh:',d['total']);assert d['total']==6"
+          ID=$(python3 -c "import json;print(json.load(open('daftar.json'))['data'][0]['id'])")
+          curl -fs -H "Authorization: Bearer $TOKEN" "http://localhost:3000/kegiatan/api/kegiatan/$ID/dokumen/tor.pdf" | head -c 5 | grep -q '%PDF-'
+      - name: Log bila gagal
+        if: failure()
+        run: docker compose logs --tail 200
+      - name: Bersihkan
+        if: always()
+        run: docker compose down -v
