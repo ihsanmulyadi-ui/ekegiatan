@@ -9,6 +9,7 @@
  * Variabel lingkungan:
  *   INTI_DATABASE_URL  (bawaan postgres://inti_tiruan:dev_inti_sandi@127.0.0.1:5432/kegiatan_dev)
  *   INTI_PORT          (bawaan 8090)
+ *   INTI_HOST          (bawaan 127.0.0.1; 0.0.0.0 di dalam Docker demo)
  *   INTI_ISSUER        (bawaan https://fk-apps.unisba.ac.id)
  *   INTI_TUJUAN_AWAL   (bawaan /kegiatan/dashboard)
  *   INTI_TTL_DETIK     (bawaan 900)
@@ -19,6 +20,7 @@ const DB_URL =
   process.env.INTI_DATABASE_URL ??
   "postgres://inti_tiruan:dev_inti_sandi@127.0.0.1:5432/kegiatan_dev";
 const PORT = Number(process.env.INTI_PORT ?? 8090);
+const HOST = process.env.INTI_HOST ?? "127.0.0.1";
 const ISSUER = process.env.INTI_ISSUER ?? "https://fk-apps.unisba.ac.id";
 const TUJUAN_AWAL = process.env.INTI_TUJUAN_AWAL ?? "/kegiatan/dashboard";
 const TTL = Number(process.env.INTI_TTL_DETIK ?? 900);
@@ -151,7 +153,7 @@ ${baris}
 
 const server = Bun.serve({
   port: PORT,
-  hostname: "127.0.0.1",
+  hostname: HOST,
   async fetch(req) {
     const url = new URL(req.url);
     try {

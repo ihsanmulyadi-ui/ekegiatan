@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
     if (intiTiruan) {
       aturan.push(
         { source: "/masuk", destination: `${intiTiruan}/masuk`, basePath: false } as never,
+        // Tanpa portal fk-apps: "/" (tautan "Kembali ke Portal") dialihkan server tiruan ke dasbor modul.
+        { source: "/", destination: `${intiTiruan}/`, basePath: false } as never,
         { source: "/api/inti/:path*", destination: `${intiTiruan}/api/inti/:path*`, basePath: false } as never,
       );
     }

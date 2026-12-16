@@ -16,6 +16,13 @@ SK panitia, laporan kegiatan, PDF berkop otomatis, dan pemantauan beban kepaniti
 
 ---
 
+## Demo cepat di laptop (Docker Desktop)
+
+Folder [`demo/`](demo/PANDUAN-DEMO.md): klik dua kali `demo/JALANKAN-DEMO.command` (Mac) atau
+`cd demo && docker compose up -d --build`, lalu buka <http://localhost:3000/kegiatan/dashboard>.
+Berisi PostgreSQL, backend, frontend, server login tiruan, dan **data contoh fiktif** (7 kegiatan
+di berbagai tahap). Docker **hanya** untuk demo; produksi tetap biner musl + PM2 sesuai spesifikasi.
+
 ## Menjalankan di lokal (tanpa fk-apps)
 
 Kebutuhan: PostgreSQL, Rust stable, bun.
